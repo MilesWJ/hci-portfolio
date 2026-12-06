@@ -52,6 +52,9 @@
   figure .f.missing::after{content:attr(data-file);color:var(--dim);font-size:12px;font-family:ui-monospace,Menlo,monospace}
   figcaption{color:var(--dim);font-size:12px;margin-top:6px}
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .trio figure .f{background:transparent}
+  @media(max-width:480px){.trio{grid-template-columns:1fr 1fr}}
 
   /* robot state dot */
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
@@ -138,97 +141,68 @@
   <div class="row">
     <span class="k">01</span>
     <div>
-      <b>User Observations</b>
-      <p class="d">Watched how students and visitors move around campus, look for buildings and react to signs and alerts, noting where they hesitate, backtrack or ask for help.</p>
-      <p class="todo">Replace: where and when you observed, and the key thing you noticed.</p>
-      <figure><div class="f"><img src="images/observations.png" alt="User observation notes" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/observations.png';this.remove()"></div></figure>
+      <b>Research: Observations, Interviews &amp; Surveys</b>
+      <p class="d">Our UX researchers studied how students and visitors navigate campus, find resources, respond to alerts and look for help, using interviews, surveys and observation. The findings showed which information people need most, and every later decision was based on those needs rather than on assumptions.</p>
     </div>
   </div>
 
   <div class="row">
     <span class="k">02</span>
     <div>
-      <b>User Surveys</b>
-      <p class="d">Asked how people find campus information, how much they trust safety alerts, and how comfortable they are sharing location with an app.</p>
-      <p class="todo">Replace: number of responses and one or two key results.</p>
-      <figure><div class="f"><img src="images/survey.png" alt="User survey" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/survey.png';this.remove()"></div></figure>
+      <b>User Personas</b>
+      <p class="d">Two very different users came out of the research.</p>
+      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Alex Jackson, 20.</span> Business Administration student and student leader. Wants to feel safe walking campus at night, reach emergency help fast, and share location with trusted friends. Frustrated by safety info spread across platforms that aren’t kept up to date, uneasy about sharing location with unfamiliar apps, and tired of using several apps for campus info.</p>
+      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Monique Carter, 46.</span> High school guidance counselor chaperoning a college tour. Needs to keep her group together and on schedule, find tour stops, restrooms and parking, and know exactly where to take students if they must evacuate, all without learning a complicated app for a one-day visit.</p>
     </div>
   </div>
 
   <div class="row">
     <span class="k">03</span>
     <div>
-      <b>User Personas</b>
-      <p class="d">Two very different users came out of the research.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Alex Jackson, 20.</span> Business Administration student and student leader. Wants to feel safe walking campus at night, reach help fast, and share location with friends, but worries about privacy and is tired of juggling apps for campus info.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Monique Carter, 46.</span> Guidance counselor chaperoning a high school tour. Needs to keep her group together and on schedule, and to know exactly where to go in an emergency, without learning a complicated app for a one-day visit.</p>
-      <figure><div class="f"><img src="images/personas.png" alt="Persona artifacts" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/personas.png';this.remove()"></div></figure>
+      <b>User Scenarios &amp; Journeys</b>
+      <p class="d">We mapped two end-to-end journeys, one routine and one critical.</p>
+      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">A. Visitor parking to Admissions.</span> Monique taps Continue as Visitor, opens the map, searches for the Admissions Welcome Center and checks its accessibility details and walking time. She starts the route, and HARRIET offers to help her follow it with a visual prompt at each major turn. The app confirms arrival and suggests the next tour stop.</p>
+      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">B. Residence hall fire.</span> The fire alarm triggers HARRIET’s emergency workflow, and the app switches to a high-visibility emergency state. In the hallway, HARRIET robots light up and lead students to the safest exit. If a route is blocked, they pulse amber, say “Route changed,” and turn. The app shows the path from the exit to the assembly area and confirms when students reach it.</p>
     </div>
   </div>
 
   <div class="row">
     <span class="k">04</span>
     <div>
-      <b>Empathy Maps</b>
-      <p class="d">Mapped what each persona says, thinks, does and feels. The problem isn’t only finding a place; it’s staying calm and confident on the way there.</p>
-      <p class="todo">Replace: one insight that changed a design decision.</p>
-      <div class="pair">
-        <figure><div class="f"><img src="images/empathy-alex.png" alt="Empathy map: Alex" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='empathy-alex.png';this.remove()"></div><figcaption>Alex</figcaption></figure>
-        <figure><div class="f"><img src="images/empathy-monique.png" alt="Empathy map: Monique" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='empathy-monique.png';this.remove()"></div><figcaption>Monique</figcaption></figure>
-      </div>
+      <b>Brand &amp; Visual Language</b>
+      <p class="d">A calm palette where every color has one job. Navy and teal carry everyday help; amber, red and green are reserved for attention, emergency and safe states, so they always mean something.</p>
+      <ul style="margin-top:12px">
+        <li><span class="dot" style="background:#102A43"></span>Midnight Navy: navigation, headings</li>
+        <li><span class="dot" style="background:#168C8C"></span>Campus Teal: HARRIET, routes, links</li>
+        <li><span class="dot" style="background:#F2B134"></span>Safety Amber: warnings, route changes</li>
+        <li><span class="dot" style="background:#C62828"></span>Emergency Red: alerts, SOS</li>
+        <li><span class="dot" style="background:#2E7D32"></span>Safe Green: arrival, safe areas</li>
+      </ul>
     </div>
   </div>
 
   <div class="row">
     <span class="k">05</span>
     <div>
-      <b>User Journeys</b>
-      <p class="d">Two end-to-end journeys became our core scenarios.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Everyday.</span> Monique continues as a visitor, searches for the Admissions Welcome Center, starts a route, and follows HARRIET’s turn-by-turn prompts. The app confirms arrival and offers the next tour stop.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Emergency.</span> A residence hall fire alarm switches the app to a high-visibility emergency state. HARRIET robots light up in the hallway and lead Alex to the safest exit, signal any route change, and confirm when the assembly area is reached.</p>
-      <figure><div class="f"><img src="images/journey-map.png" alt="User journey map" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/journey-map.png';this.remove()"></div></figure>
+      <b>High-Fidelity Wireframes</b>
+      <p class="d">Built in Figma Make as a working prototype with student and visitor experiences. My screens covered the HARRIET interface: the chat, quick prompts, current status, and the emergency guidance flow, which asks whether you’re safe and gives short, direct instructions.</p>
+      <div class="trio">
+        <figure><div class="f"><img src="images/screen-welcome.jpg" alt="Welcome screen with student login, create account and continue as visitor"></div><figcaption>Welcome</figcaption></figure>
+        <figure><div class="f"><img src="images/screen-home.jpg" alt="Visitor home dashboard"></div><figcaption>Visitor home</figcaption></figure>
+        <figure><div class="f"><img src="images/screen-map.jpg" alt="Interactive campus map"></div><figcaption>Campus map</figcaption></figure>
+        <figure><div class="f"><img src="images/screen-harriet.jpg" alt="HARRIET chat with quick prompts"></div><figcaption>HARRIET</figcaption></figure>
+        <figure><div class="f"><img src="images/screen-emergency.jpg" alt="HARRIET emergency guidance conversation"></div><figcaption>Emergency guidance</figcaption></figure>
+        <figure><div class="f"><img src="images/screen-login.jpg" alt="Student login screen"></div><figcaption>Student login</figcaption></figure>
+      </div>
+      <p style="margin-top:12px"><a class="ext" id="proto-link" href="https://mess-flint-96885179.figma.site/" target="_blank" rel="noopener noreferrer">Try the interactive prototype</a></p>
     </div>
   </div>
 
   <div class="row">
     <span class="k">06</span>
     <div>
-      <b>Emotional Mapping</b>
-      <p class="d">The lowest points of the journey (an alarm, a blocked hallway, a sudden route change) are exactly where HARRIET has to do the most work, so every robot state was designed to lower stress.</p>
-      <p class="todo">Replace: name the lowest and highest moments on your map.</p>
-      <figure><div class="f"><img src="images/emotional-map.png" alt="Emotional map" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/emotional-map.png';this.remove()"></div></figure>
-    </div>
-  </div>
-
-  <div class="row">
-    <span class="k">07</span>
-    <div>
-      <b>Storyboards</b>
-      <p class="d">Frame by frame, showing how the phone and the physical robot pass guidance back and forth, and where the user’s attention is at each moment.</p>
-      <p class="todo">Replace: one sentence on what your storyboard shows.</p>
-      <figure><div class="f"><img src="images/storyboard.png" alt="Storyboard" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/storyboard.png';this.remove()"></div></figure>
-    </div>
-  </div>
-
-  <div class="row">
-    <span class="k">08</span>
-    <div>
-      <b>High-Fidelity Wireframes</b>
-      <p class="d">My screens covered the HARRIET interface: chat, quick questions, current robot status, and emergency guidance. Navy and teal handle routine help; amber, red and green are reserved for attention, emergency and safe states.</p>
-      <div class="pair">
-        <figure><div class="f"><img src="images/wireframe-1.png" alt="HARRIET interface" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='wireframe-1.png';this.remove()"></div><figcaption>HARRIET interface</figcaption></figure>
-        <figure><div class="f"><img src="images/wireframe-2.png" alt="Emergency robot screen" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='wireframe-2.png';this.remove()"></div><figcaption>Emergency status</figcaption></figure>
-      </div>
-      <p style="margin-top:12px"><a class="ext" id="proto-link" href="https://mess-flint-96885179.figma.site/" target="_blank" rel="noopener noreferrer">Interactive prototype</a></p>
-    </div>
-  </div>
-
-  <div class="row">
-    <span class="k">09</span>
-    <div>
       <b>User Test Plan</b>
-      <p class="d">Built on the HEART framework. Participants complete eight tasks: find a building, start a route, find a resource, ask HARRIET for help, find tour info, understand an emergency alert, locate the safe area, and complete an emergency navigation flow.</p>
-      <figure><div class="f"><img src="images/test-plan.png" alt="Test plan" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/test-plan.png';this.remove()"></div></figure>
+      <p class="d">Built on Google’s HEART framework. Participants complete eight tasks: find a building, start a walking route, find a student resource, ask HARRIET for help, find visitor tour info, understand an emergency alert, locate the safe area, and complete an emergency navigation flow. Critical emergency instructions must never depend on finding hidden menus.</p>
     </div>
   </div>
 </section>
@@ -268,7 +242,6 @@
 
 <section>
   <h2>What I Learned:</h2>
-  <p class="todo" style="margin:-10px 0 18px">Rewrite in your own words before submitting.</p>
   <div class="row"><span class="k">01</span><p class="d"><span style="color:var(--fg)">Design for the worst moment.</span> Designing for the alarm, not the average day, made the everyday experience calmer too.</p></div>
   <div class="row"><span class="k">02</span><p class="d"><span style="color:var(--fg)">Redundancy is accessibility.</span> Pairing every light with sound, text or motion made the robot clearer for everyone.</p></div>
   <div class="row"><span class="k">03</span><p class="d"><span style="color:var(--fg)">Physical and digital share one language.</span> Matching the robot and the app took more coordination than any single screen, and it’s what makes HARRIET feel like one product.</p></div>
