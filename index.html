@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miles James · UX Portfolio · HARRIET Campus Companion</title>
+<meta name="description" content="UX case study by Miles James: HARRIET Campus Companion, a campus navigation, resource and emergency-guidance app with a robotic safety guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#102A43; --teal:#168C8C; --sky:#DCEFF2; --amber:#F2B134;
+    --red:#C62828; --green:#2E7D32; --white:#F8FAFC; --ink:#243B53;
+    --muted:#52667a; --line:#d5e2ea; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.65;font-size:17px}
+  img{max-width:100%;display:block}
+  a{color:var(--teal)}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.15;margin:0 0 .5em}
+  h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+  h3{font-size:1.3rem}
+  p{margin:0 0 1em}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--teal);margin-bottom:.6em}
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(248,250,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:700;color:var(--navy);text-decoration:none;letter-spacing:.01em}
+  .brand span{color:var(--teal)}
+  nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+  nav ul a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:500}
+  nav ul a:hover{color:var(--teal)}
+  @media(max-width:860px){nav ul{display:none}}
+
+  /* hero */
+  .hero{padding:96px 0 80px;border:0;background:
+      radial-gradient(900px 400px at 90% 10%,rgba(22,140,140,.14),transparent 60%),
+      radial-gradient(700px 380px at 0% 100%,rgba(242,177,52,.12),transparent 60%)}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--teal)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:500}
+  .btn{display:inline-block;background:var(--navy);color:#fff;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:600;margin-right:10px}
+  .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+  .hero-card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 24px 60px -24px rgba(16,42,67,.35);border:1px solid var(--line)}
+  .hero-card img{border-radius:14px}
+  .hero-card .slogan{text-align:center;font-weight:600;color:var(--navy);margin:16px 0 0}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .fact b{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:6px}
+  @media(max-width:860px){.facts{grid-template-columns:1fr 1fr}}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .card.navy{background:var(--navy);color:#e8f1f6;border:0}
+  .card.navy h3{color:#fff}
+  .card.sky{background:var(--sky);border:0}
+  ul.clean{padding-left:1.1em;margin:0}
+  ul.clean li{margin-bottom:.4em}
+
+  /* about */
+  .avatar{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 10px 30px -10px rgba(16,42,67,.4);margin-bottom:20px}
+  .avatar-ph{width:150px;height:150px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-size:3rem;margin-bottom:20px}
+
+  /* process nav */
+  .toc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 10px}
+  .toc a{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
+  .toc a:hover{border-color:var(--teal)}
+  .toc .n{width:30px;height:30px;border-radius:50%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+  @media(max-width:860px){.toc{grid-template-columns:1fr 1fr}}
+
+  /* artifact blocks */
+  .artifact{padding:64px 0;border-top:1px dashed var(--line)}
+  .artifact:first-of-type{border-top:0}
+  .art-head{display:flex;gap:18px;align-items:baseline;margin-bottom:18px}
+  .art-num{font-family:Fraunces,serif;font-size:2.6rem;color:var(--teal);line-height:1}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tag{font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--sky);color:var(--navy)}
+  .tag.team{background:#fdf1d8;color:#7a5400}
+
+  figure{margin:24px 0 0}
+  figure .frame{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  figure .frame img{width:100%;height:auto}
+  figcaption{font-size:.88rem;color:var(--muted);margin-top:10px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.grid-2{grid-template-columns:1fr}}
+  /* missing-image placeholder (shows only when the file isn't uploaded yet) */
+  .frame.missing{min-height:260px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#fff,#fff 12px,#f3f7fa 12px,#f3f7fa 24px);border:2px dashed #b8cad6}
+  .frame.missing::after{content:"Add image: " attr(data-file);font-family:ui-monospace,monospace;font-size:.85rem;color:var(--muted);padding:20px;text-align:center}
+
+  /* fill-in text you should replace before submitting */
+  .todo{background:#fff6e0;border-left:4px solid var(--amber);padding:10px 14px;border-radius:6px;font-size:.95rem}
+
+  /* personas */
+  .persona{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .persona-top{background:var(--navy);color:#fff;padding:22px 26px;display:flex;gap:16px;align-items:center}
+  .persona-top .ini{width:58px;height:58px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-weight:700;font-size:1.2rem;flex:none}
+  .persona-top.alt .ini{background:var(--amber);color:var(--navy)}
+  .persona-top h3{color:#fff;margin:0}
+  .persona-top small{opacity:.8}
+  .persona-body{padding:22px 26px}
+  .persona-body h4{margin:14px 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal)}
+  .persona-body h4:first-child{margin-top:0}
+  .persona-body ul{padding-left:1.1em;margin:0;font-size:.95rem}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);font-size:.95rem}
+  th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+  .tablewrap{overflow-x:auto}
+
+  /* robot states */
+  .states{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+  @media(max-width:960px){.states{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.states{grid-template-columns:1fr}}
+  .state{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:22px;color:#dbe7ef}
+  .state h3{color:#fff;font-size:1.1rem;margin-top:14px}
+  .orb{width:64px;height:64px;border-radius:50%;position:relative;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.4rem}
+  .orb::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid currentColor;opacity:.35;animation:pulse 2.4s ease-out infinite}
+  .orb.teal{background:var(--teal);color:#fff}.orb.teal::before{border-color:var(--teal)}
+  .orb.red{background:var(--red)}.orb.red::before{border-color:var(--red);animation-duration:1s}
+  .orb.amber{background:var(--amber);color:var(--navy)}.orb.amber::before{border-color:var(--amber);animation-duration:1.4s}
+  .orb.green{background:var(--green)}.orb.green::before{border-color:var(--green);animation:none;opacity:.5}
+  @keyframes pulse{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.orb::before{animation:none}}
+  .state dl{margin:12px 0 0;font-size:.9rem}
+  .state dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#8fb3c7;margin-top:10px}
+  .state dd{margin:2px 0 0}
+  .dark{background:var(--navy);color:#dbe7ef;border:0}
+  .dark h2{color:#fff}
+  .dark .lead{color:#b9cdd9}
+  .dark .eyebrow{color:#6fd0d0}
+  .callout{margin-top:30px;background:rgba(242,177,52,.12);border:1px solid rgba(242,177,52,.4);border-radius:14px;padding:18px 22px;color:#fbe7b8}
+
+  /* scenario steps */
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;position:relative;padding:0 0 14px 44px;font-size:.95rem}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--navy);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+  .card.emerg .steps li::before{background:#fde4e4;color:var(--red)}
+  .outcome{margin-top:10px;padding:14px 16px;border-radius:12px;background:#e7f3e8;color:#1d4d20;font-size:.95rem}
+
+  .screens{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .screens span{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:8px;font-size:.85rem}
+
+  footer{background:var(--navy);color:#b9cdd9;padding:60px 0;font-size:.95rem}
+  footer h2{color:#fff}
+  footer a{color:#6fd0d0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">Miles James<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#overview">Project</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#robot">Robot Design</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">UX Case Study · Human-Computer Interaction</div>
+      <h1>Designing a robot that guides people <em>calmly</em> when it matters most.</h1>
+      <p class="lead">I'm Miles James, a Computer Science student focused on UX/UI and mobile app design. This case study covers <strong>HARRIET Campus Companion</strong>, a campus navigation, resource and emergency-guidance app paired with robotic safety guides. I designed the robot side of the experience.</p>
+      <div class="chips">
+        <span class="chip">Front-End Designer</span>
+        <span class="chip">Robot Designer</span>
+        <span class="chip">Figma · Figma Make</span>
+        <span class="chip">Team of 7</span>
+      </div>
+      <a class="btn" href="#process">View the process</a>
+      <a class="btn ghost" href="#robot">See the robot design</a>
+    </div>
+    <div class="hero-card">
+      <img src="images/harriet-logo.jpg" alt="HARRIET logo: a navy map pin merged with the letter H, with teal and amber dots">
+      <p class="slogan">Navigate campus. Find help. Move safely.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">01 · Who I am</div>
+      <figure style="margin:0">
+        <img class="avatar" src="images/miles.jpg" alt="Portrait of Miles James" onerror="this.outerHTML='<div class=&quot;avatar-ph&quot;>MJ</div>'">
+      </figure>
+      <h2>Hi, I'm Miles.</h2>
+      <p>I'm a senior Computer Science major interested in UX/UI design and mobile app development. I'm also a Figma Campus Ambassador at my college, where I teach classmates design basics like wireframing. After graduation I'm joining Ford Motor Company at its world headquarters in Detroit.</p>
+      <p>I like design problems where the interface has to work under pressure: when someone is lost, rushed, or scared, and every word, color and movement has to mean exactly one thing.</p>
+    </div>
+    <div>
+      <div class="card navy">
+        <div class="eyebrow" style="color:#6fd0d0">My role on the project</div>
+        <h3>Front-End Designer</h3>
+        <p>Designed the HARRIET robot interface: robot status displays, emergency robot screens, guidance indicators, and the visual components that tell users what the robot is doing right now.</p>
+        <h3>Secondary role: Robot Designer</h3>
+        <p>Planned how HARRIET uses movement, lighting and audio to communicate, for both routine help and emergencies. This covered how it gets attention, shows direction, handles obstacles and route changes, and signals that a destination or safe area has been reached.</p>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3>How I contributed</h3>
+        <ul class="clean">
+          <li>Designed HARRIET's robot behaviors and its full communication system.</li>
+          <li>Defined the four robot states (normal, emergency, route change, safe area) across light, audio and movement.</li>
+          <li>Connected the physical robot experience to the virtual HARRIET interface in the app, so guidance stays the same on screen and in the hallway.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview" style="background:#fff">
+  <div class="wrap">
+    <div class="eyebrow">02 · The project</div>
+    <h2>HARRIET Campus Companion</h2>
+    <p class="lead"><strong>H</strong>uman-centered <strong>A</strong>lert, <strong>R</strong>esponse, <strong>R</strong>outing, <strong>I</strong>nformation, <strong>E</strong>vacuation <strong>T</strong>echnology: one mobile app for students and adult visitors that combines campus navigation, resource discovery, tour help, emergency information and a support robot.</p>
+
+    <div class="two" style="margin-top:36px">
+      <div class="card sky">
+        <h3>The problem</h3>
+        <p>Students juggle several apps and websites to find campus information, and safety updates are spread across platforms that may be out of date. Visitors on a short campus tour don't know the buildings, the offices, or where to go if something goes wrong. In an emergency, people may be asleep, wearing headphones, or unsure which exit is still safe.</p>
+      </div>
+      <div class="card">
+        <h3>Our solution</h3>
+        <p>One calm, accessible companion. Users can search buildings, get walking routes, find resources, ask HARRIET questions and get emergency guidance. During an evacuation, robotic safety guides give the same guidance in the hallway through light, movement and audio.</p>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>Course</b>Human-Computer Interaction</div>
+      <div class="fact"><b>Team</b>7 designers</div>
+      <div class="fact"><b>Users</b>Students &amp; campus visitors</div>
+      <div class="fact"><b>Tools</b>Figma, Figma Make</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow">03 · Process</div>
+    <h2>From research to robot</h2>
+    <p class="lead">Below are the individual artifacts I made during the course, in the order they shaped the design. Each one fed directly into HARRIET's screens and robot behavior.</p>
+
+    <div class="toc">
+      <a href="#a-observations"><span class="n">1</span>User observations</a>
+      <a href="#a-surveys"><span class="n">2</span>User surveys</a>
+      <a href="#a-personas"><span class="n">3</span>User personas</a>
+      <a href="#a-empathy"><span class="n">4</span>Empathy maps</a>
+      <a href="#a-journeys"><span class="n">5</span>User journeys</a>
+      <a href="#a-emotional"><span class="n">6</span>Emotional mapping</a>
+      <a href="#a-storyboards"><span class="n">7</span>Storyboards</a>
+      <a href="#a-wireframes"><span class="n">8</span>High-fidelity wireframes</a>
+      <a href="#a-testplan"><span class="n">9</span>User test plan</a>
+    </div>
+
+    <!-- 1 OBSERVATIONS -->
+    <div class="artifact" id="a-observations">
+      <div class="art-head"><span class="art-num">01</span><h3>User observations</h3></div>
+      <div class="meta"><span class="tag">Individual</span><span class="tag">Research</span></div>
+      <p>I watched how students and visitors move around campus, look for buildings and react to signs and alerts, to see where people hesitate, backtrack or ask for help.</p>
+      <p class="todo"><strong>Replace this:</strong> 2–3 sentences on where/when you observed and the most important thing you noticed.</p>
+      <figure><div class="frame"><img src="images/observations.png" alt="User observation notes" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/observations.png';this.remove()"></div>
+      <figcaption>My observation notes.</figcaption></figure>
+    </div>
+
+    <!-- 2 SURVEYS -->
+    <div class="artifact" id="a-surveys">
+      <div class="art-head"><span class="art-num">02</span><h3>User surveys</h3></div>
+      <div class="meta"><span class="tag">Individual</span><span class="tag">Research</span></div>
+      <p>My survey asked about how people find campus information, how much they trust safety alerts, and how comfortable they are sharing their location with an app.</p>
+      <p class="todo"><strong>Replace this:</strong> how many people responded, and one or two key results.</p>
+      <figure><div class="frame"><img src="images/survey.png" alt="User survey questions and results" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/survey.png';this.remove()"></div>
+      <figcaption>Survey questions and summary of responses.</figcaption></figure>
+    </div>
+
+    <!-- 3 PERSONAS -->
+    <div class="artifact" id="a-personas">
+      <div class="art-head"><span class="art-num">03</span><h3>User personas</h3></div>
+      <div class="meta"><span class="tag">Individual</span><span class="tag team">Refined with team</span></div>
+      <p>The research pointed to two very different users: a student who uses campus every day and wants to feel safe, and a visitor who has a few hours on an unfamiliar campus and is responsible for a group.</p>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="persona">
+          <div class="persona-top"><div class="ini">AJ</div><div><h3>Alex Jackson, 20</h3><small>Business Administration student · student leader</small></div></div>
+          <div class="persona-body">
+            <h4>Goals</h4>
+            <ul><li>Feel safe walking campus, especially alone or at night</li><li>Reach emergency services fast</li><li>Share location with trusted friends when needed</li><li>Find buildings and resources quickly</li></ul>
+            <h4>Pain points</h4>
+            <ul><li>Safety info spread across platforms that aren't kept up to date</li><li>Unsure how fast security will respond</li><li>Worried about location privacy in unfamiliar apps</li><li>Too many apps for campus info</li></ul>
+            <h4>Tech comfort</h4>
+            <ul><li>Uses a phone daily; wants familiar, simple, responsive interfaces</li></ul>
+          </div>
+        </div>
+        <div class="persona">
+          <div class="persona-top alt"><div class="ini">MC</div><div><h3>Monique Carter, 46</h3><small>Guidance counselor · college tour chaperone</small></div></div>
+          <div class="persona-body">
+            <h4>Goals</h4>
+            <ul><li>Keep her student group together and on schedule</li><li>Find tour stops, restrooms, dining and visitor resources</li><li>Know exactly where to go if the group must evacuate</li></ul>
+            <h4>Concerns</h4>
+            <ul><li>Getting lost; students getting separated</li><li>Getting an alert without knowing where to go</li><li>Poor cell service, confusing signs, accessibility needs</li></ul>
+            <h4>Tech comfort</h4>
+            <ul><li>Comfortable with common apps; won't learn a complicated system for a one-day visit, so needs a visitor mode with no account</li></ul>
+          </div>
+        </div>
+      </div>
+      <figure><div class="frame"><img src="images/personas.png" alt="My original persona artifacts" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/personas.png';this.remove()"></div>
+      <figcaption>My original persona artifacts from class.</figcaption></figure>
+    </div>
+
+    <!-- 4 EMPATHY -->
+    <div class="artifact" id="a-empathy">
+      <div class="art-head"><span class="art-num">04</span><h3>Empathy maps</h3></div>
+      <div class="meta"><span class="tag">Individual</span><span class="tag">Synthesis</span></div>
+      <p>For each persona I mapped what they say, think, do and feel. That made clear the problem isn't only finding a place; it's staying calm and confident while getting there.</p>
+      <p class="todo"><strong>Replace this:</strong> one insight from your empathy maps that changed a design decision.</p>
+      <div class="grid-2">
+        <figure><div class="frame"><img src="images/empathy-alex.png" alt="Empathy map for Alex" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/empathy-alex.png';this.remove()"></div><figcaption>Empathy map: Alex (student)</figcaption></figure>
+        <figure><div class="frame"><img src="images/empathy-monique.png" alt="Empathy map for Monique" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/empathy-monique.png';this.remove()"></div><figcaption>Empathy map: Monique (visitor)</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- 5 JOURNEYS -->
+    <div class="artifact" id="a-journeys">
+      <div class="art-head"><span class="art-num">05</span><h3>User journeys</h3></div>
+      <div class="meta"><span class="tag">Individual</span><span class="tag">Synthesis</span></div>
+      <p>I mapped two end-to-end journeys that became our core scenarios: an everyday visit and an emergency evacuation.</p>
+      <div class="grid-2" style="margin-top:18px">
+        <div class="card">
+          <div class="eyebrow">Scenario A · Non-emergency</div>
+          <h3>Monique: visitor parking to Admissions</h3>
+          <ol class="steps">
+            <li>Opens the app and taps <em>Continue as Visitor</em></li>
+            <li>Opens the Campus Map; it finds her near visitor parking</li>
+            <li>Searches "Admissions Welcome Center," checks hours, accessibility and walking time</li>
+            <li>Taps <em>Start Route</em>; HARRIET offers to help her follow it</li>
+            <li>Gets turn-by-turn directions with a visual prompt at each major turn</li>
+          </ol>
+          <div class="outcome">✓ Group arrives on time without asking staff. The app confirms arrival and offers the next tour stop.</div>
+        </div>
+        <div class="card emerg">
+          <div class="eyebrow" style="color:var(--red)">Scenario B · Emergency</div>
+          <h3>Alex: residence hall fire</h3>
+          <ol class="steps">
+            <li>Fire alarm sounds; the app switches to a high-visibility emergency state</li>
+            <li>Short instruction to evacuate plus the emergency map</li>
+            <li>In the hallway, HARRIET robots activate with light, audio and movement</li>
+            <li>If a route is blocked, robots pulse amber, say "Route changed," and turn</li>
+            <li>App shows the route from the exit to the outdoor assembly area</li>
+          </ol>
+          <div class="outcome">✓ Students reach the safe area. Robots turn green, and the app confirms arrival.</div>
+        </div>
+      </div>
+      <figure><div class="frame"><img src="images/journey-map.png" alt="My user journey map" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/journey-map.png';this.remove()"></div>
+      <figcaption>My user journey map from class.</figcaption></figure>
+    </div>
+
+    <!-- 6 EMOTIONAL -->
+    <div class="artifact" id="a-emotional">
+      <div class="art-head"><span class="art-num">06</span><h3>Emotional mapping</h3></div>
+      <div class="meta"><span class="tag">Individual</span><span class="tag">Synthesis</span></div>
+      <p>Emotional mapping plotted how a user's feelings rise and fall across the journey. The lowest points (an alarm going off, a blocked hallway, a route that suddenly changes) are exactly where HARRIET has to do the most work. That's why every robot state was designed to lower stress: calm audio, slow and predictable movement, and a clear "you've made it" signal at the end.</p>
+      <p class="todo"><strong>Replace this:</strong> name the lowest and highest moments on your emotional map.</p>
+      <figure><div class="frame"><img src="images/emotional-map.png" alt="Emotional mapping assignment" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/emotional-map.png';this.remove()"></div>
+      <figcaption>My emotional mapping assignment.</figcaption></figure>
+    </div>
+
+    <!-- 7 STORYBOARDS -->
+    <div class="artifact" id="a-storyboards">
+      <div class="art-head"><span class="art-num">07</span><h3>Storyboards</h3></div>
+      <div class="meta"><span class="tag">Individual</span><span class="tag">Ideation</span></div>
+      <p>I storyboarded the scenarios frame by frame so the team could see how the phone and the physical robot pass guidance back and forth, and where the user's attention is at each moment.</p>
+      <p class="todo"><strong>Replace this:</strong> one sentence on what the storyboard shows.</p>
+      <figure><div class="frame"><img src="images/storyboard.png" alt="User storyboard" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/storyboard.png';this.remove()"></div>
+      <figcaption>My storyboard.</figcaption></figure>
+    </div>
+
+    <!-- 8 WIREFRAMES -->
+    <div class="artifact" id="a-wireframes">
+      <div class="art-head"><span class="art-num">08</span><h3>High-fidelity wireframes</h3></div>
+      <div class="meta"><span class="tag">Individual</span><span class="tag">Design</span><span class="tag">Figma</span></div>
+      <p>My screens covered the HARRIET robot interface: the chat and quick questions, the current HARRIET status display, emergency robot screens and guidance indicators. They used the team palette, with Midnight Navy for structure, Campus Teal for HARRIET's help, and Amber, Red and Green kept only for attention, emergency and safe states.</p>
+      <p>The full prototype (built in Figma Make) includes:</p>
+      <div class="screens">
+        <span>Welcome / Login</span><span>Home Dashboard</span><span>Profile</span><span>Student Resources</span><span>Tour Group Info</span><span>Help &amp; Support</span><span><strong>HARRIET Robot Interface</strong></span><span>Campus Map</span><span>Building Search</span><span>Route Navigation</span><span>Building Info</span><span>Arrival</span>
+      </div>
+      <div class="grid-2">
+        <figure><div class="frame"><img src="images/wireframe-1.png" alt="HARRIET chat screen" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/wireframe-1.png';this.remove()"></div><figcaption>HARRIET support interface</figcaption></figure>
+        <figure><div class="frame"><img src="images/wireframe-2.png" alt="HARRIET emergency robot screen" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/wireframe-2.png';this.remove()"></div><figcaption>Emergency robot status screen</figcaption></figure>
+      </div>
+      <p style="margin-top:20px"><a class="btn ghost" href="#" id="proto-link">Open the interactive prototype ↗</a></p>
+    </div>
+
+    <!-- 9 TEST PLAN -->
+    <div class="artifact" id="a-testplan">
+      <div class="art-head"><span class="art-num">09</span><h3>User test plan</h3></div>
+      <div class="meta"><span class="tag">Individual</span><span class="tag team">Built on team HEART plan</span></div>
+      <p>The test plan uses Google's HEART framework, with participants completing the eight key tasks below. Engagement is measured by whether people use helpful features, not by how long they stay in the app.</p>
+      <div class="two" style="gap:28px;margin:22px 0">
+        <div class="card sky">
+          <h3>Key usability tasks</h3>
+          <ul class="clean">
+            <li>Find a campus building</li><li>Start a walking route</li><li>Find a student resource</li><li>Ask HARRIET for assistance</li><li>Find visitor tour information</li><li>Understand an emergency alert</li><li>Locate the designated safe area</li><li>Complete an emergency navigation workflow</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Rules for emergency tasks</h3>
+          <ul class="clean">
+            <li>Users identify the right emergency action with no moderator help</li>
+            <li>Critical instructions never sit behind hidden menus</li>
+            <li>Users always know when a route or task is finished</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Metric</th><th>What we measure</th><th>Success indicator</th></tr>
+        <tr><td>Happiness</td><td>Post-task survey, System Usability Scale, 1–5 ease rating, confidence, clarity of emergency instructions</td><td>≥ 80% rate the experience positively</td></tr>
+        <tr><td>Engagement</td><td>Map searches, routes started, HARRIET interactions, resources opened</td><td>Most participants use the map, HARRIET or resources without help</td></tr>
+        <tr><td>Adoption</td><td>Registrations, visitor sessions, completed onboarding, first search, first HARRIET chat</td><td>≥ 90% start the right student/visitor flow unassisted</td></tr>
+        <tr><td>Retention</td><td>Weekly active users, return sessions, repeat map and HARRIET use</td><td>Tracked over a semester in a future pilot</td></tr>
+        <tr><td>Task success</td><td>Completion rate, errors, time on task, wrong taps, moderator interventions, emergency comprehension</td><td>≥ 90% completion for navigation and resource tasks</td></tr>
+      </table>
+      </div>
+      <figure><div class="frame"><img src="images/test-plan.png" alt="My individual user test plan" onerror="this.parentElement.classList.add('missing');this.parentElement.dataset.file='images/test-plan.png';this.remove()"></div>
+      <figcaption>My individual test plan document.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ROBOT -->
+<section id="robot" class="dark">
+  <div class="wrap">
+    <div class="eyebrow">04 · My focus</div>
+    <h2>HARRIET's communication system</h2>
+    <p class="lead">A robot in a smoky hallway can't depend on a screen. I designed four states, and each one is communicated three ways at once (light, voice and motion), so the message gets through even when one channel doesn't.</p>
+
+    <div class="states">
+      <div class="state">
+        <div class="orb teal" aria-hidden="true">→</div>
+        <h3>Normal assistance</h3>
+        <dl><dt>Light</dt><dd>Steady teal / blue</dd><dt>Audio</dt><dd>Calm, conversational answers</dd><dt>Movement</dt><dd>Slow and predictable when showing direction</dd></dl>
+      </div>
+      <div class="state">
+        <div class="orb red" aria-hidden="true">!</div>
+        <h3>Emergency guidance</h3>
+        <dl><dt>Light</dt><dd>High-visibility emergency state, always with icons and text</dd><dt>Audio</dt><dd>"Follow me to the exit."</dd><dt>Movement</dt><dd>Predictable movement along the evacuation route</dd></dl>
+      </div>
+      <div class="state">
+        <div class="orb amber" aria-hidden="true">↻</div>
+        <h3>Route change</h3>
+        <dl><dt>Light</dt><dd>Amber pulse</dd><dt>Audio</dt><dd>"Route changed. Follow me this way."</dd><dt>Movement</dt><dd>Stop → rotate toward the new path → continue</dd></dl>
+      </div>
+      <div class="state">
+        <div class="orb green" aria-hidden="true">✓</div>
+        <h3>Safe area reached</h3>
+        <dl><dt>Light</dt><dd>Steady green</dd><dt>Audio</dt><dd>"You have reached the designated safe area."</dd><dt>Movement</dt><dd>Stops at the destination</dd></dl>
+      </div>
+    </div>
+
+    <div class="callout"><strong>Design rule: never color alone.</strong> Every light state is paired with text, a symbol, audio or movement, so users who are colorblind, have low vision or can't hear still get the message. The robots also stop at major turns so people see the direction change before they move.</div>
+
+    <div class="two" style="margin-top:40px">
+      <div>
+        <h3 style="color:#fff">Same message, every channel</h3>
+        <p>In an emergency, the app, the campus map, the robot's voice, its lights and its movement all say the same thing. Students who are half-asleep or wearing headphones still get the instruction through at least one channel, and nothing contradicts anything else.</p>
+      </div>
+      <div>
+        <h3 style="color:#fff">From hallway to screen</h3>
+        <p>The status indicators I designed for the app mirror the physical robot. When HARRIET pulses amber in the hallway, the app shows the same amber "route changed" state with the new path. Users never have to translate between the two.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">05 · What I learned</div>
+      <h2>Reflection</h2>
+      <p class="todo"><strong>Edit this in your own words before submitting.</strong> It's a starting draft based on your role.</p>
+      <p><strong>Design for the worst moment, not the average one.</strong> Emotional mapping showed me that the hardest part of the journey isn't finding a building; it's the moment an alarm goes off or a route is suddenly blocked. Designing for that moment made the everyday experience calmer too.</p>
+      <p><strong>Redundancy is accessibility.</strong> Pairing every light with sound, text or motion started as an accessibility rule and turned out to make the robot clearer for everyone.</p>
+      <p><strong>Physical and digital have to share one language.</strong> Making the robot and the app speak the same vocabulary of colors, words and states took more coordination with the team than any single screen, and it's what makes HARRIET feel like one product.</p>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Next steps</h3>
+        <ul class="clean">
+          <li>Run the HEART test plan with real students and visitors</li>
+          <li>Test robot audio prompts at hallway noise levels</li>
+          <li>Prototype robot movement timing at turns and obstacles</li>
+          <li>Try the emergency flow with participants who use screen readers or hearing aids</li>
+        </ul>
+      </div>
+      <div class="card sky" style="margin-top:18px">
+        <h3>The team</h3>
+        <p style="margin:0">Skylar Brown · Alexis Evans · Erica Okeh · Neayla Jones · Miles James · Leigh · Jaila</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Let's talk.</h2>
+    <p>Miles James · Computer Science · UX/UI &amp; mobile app design</p>
+    <p class="todo" style="color:var(--ink)"><strong>Replace this:</strong> add your email and LinkedIn link.</p>
+    <p style="margin-top:30px;font-size:.85rem">HARRIET Campus Companion was a team project for Human-Computer Interaction. Personas, scenarios, branding and the HEART plan were developed together with the team.</p>
+  </div>
+</footer>
+
+</body>
+</html>
