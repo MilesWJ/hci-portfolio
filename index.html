@@ -52,6 +52,8 @@
   figure .f.missing::after{content:attr(data-file);color:var(--dim);font-size:12px;font-family:ui-monospace,Menlo,monospace}
   figcaption{color:var(--dim);font-size:12px;margin-top:6px}
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .wide{width:min(1040px,calc(100vw - 48px));margin:0 0 34px calc(50% - min(520px,50vw - 24px))}
+  .wide img{width:100%;border-radius:6px}
   .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .trio figure .f{background:transparent}
   @media(max-width:480px){.trio{grid-template-columns:1fr 1fr}}
@@ -169,6 +171,17 @@
   <div class="row">
     <span class="k">04</span>
     <div>
+      <b>User Storyboard</b>
+      <p class="d">Eight frames following Maya, a visitor in an unfamiliar campus building, from the moment an emergency alert arrives to the moment she reaches safety. It puts every robot state to the test: calm blue guidance and a lit floor arrow so no one has to read, an amber stop when a barrier blocks the hallway, a spoken announcement before the robot turns onto the new route, and a green check at the safe area.</p>
+    </div>
+  </div>
+
+  <figure class="wide"><a href="images/storyboard.jpg" target="_blank" rel="noopener noreferrer"><img src="images/storyboard.jpg" alt="Eight-panel storyboard: Maya receives an emergency alert, people scatter, a guidance robot arrives with blue lights, points the way, leads the group, stops with amber lights at a blocked hallway, turns to an alternate route, and reaches the safe area with a green check."></a>
+  <figcaption>Click to view full size.</figcaption></figure>
+
+  <div class="row">
+    <span class="k">05</span>
+    <div>
       <b>Brand &amp; Visual Language</b>
       <p class="d">A calm palette where every color has one job. Navy and teal carry everyday help; amber, red and green are reserved for attention, emergency and safe states, so they always mean something.</p>
       <ul style="margin-top:12px">
@@ -182,7 +195,7 @@
   </div>
 
   <div class="row">
-    <span class="k">05</span>
+    <span class="k">06</span>
     <div>
       <b>High-Fidelity Wireframes</b>
       <p class="d">Built in Figma Make as a working prototype with student and visitor experiences. My screens covered the HARRIET interface: the chat, quick prompts, current status, and the emergency guidance flow, which asks whether you’re safe and gives short, direct instructions.</p>
@@ -199,7 +212,7 @@
   </div>
 
   <div class="row">
-    <span class="k">06</span>
+    <span class="k">07</span>
     <div>
       <b>User Test Plan</b>
       <p class="d">Built on Google’s HEART framework. Participants complete eight tasks: find a building, start a walking route, find a student resource, ask HARRIET for help, find visitor tour info, understand an emergency alert, locate the safe area, and complete an emergency navigation flow. Critical emergency instructions must never depend on finding hidden menus.</p>
