@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <title>Miles James, UX/UI Designer · HARRIET Case Study</title>
-<meta name="description" content="UX case study by Miles James: HARRIET Campus Companion, a campus navigation and emergency-guidance app with robotic safety guides.">
+<meta name="description" content="UX portfolio of Miles James: HARRIET Campus Companion, a campus navigation and emergency-guidance app with robotic safety guides.">
 <style>
   :root{
     --fg:rgba(0,0,0,.92); --dim:rgba(0,0,0,.52); --faint:rgba(0,0,0,.08);
-    --bg:#fff; --ph:#f6f6f6; --todo:#a15c00;
+    --bg:#fff; --ph:#f6f6f6;
   }
   @media (prefers-color-scheme:dark){
-    :root{--fg:rgba(255,255,255,.92);--dim:rgba(255,255,255,.52);--faint:rgba(255,255,255,.1);--bg:#000;--ph:#111;--todo:#f0b060}
+    :root{--fg:rgba(255,255,255,.92);--dim:rgba(255,255,255,.52);--faint:rgba(255,255,255,.1);--bg:#000;--ph:#111}
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -48,10 +48,7 @@
   figure{margin:14px 0 0}
   figure .f{background:var(--ph);border-radius:6px;overflow:hidden}
   figure .f img{width:100%;height:auto}
-  figure .f.missing{aspect-ratio:16/10;display:grid;place-items:center}
-  figure .f.missing::after{content:attr(data-file);color:var(--dim);font-size:12px;font-family:ui-monospace,Menlo,monospace}
   figcaption{color:var(--dim);font-size:12px;margin-top:6px}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .wide{width:min(1040px,calc(100vw - 48px));margin:0 0 34px calc(50% - min(520px,50vw - 24px))}
   .wide img{width:100%;border-radius:6px}
   .emap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--faint);border:1px solid var(--faint);border-radius:6px;overflow:hidden;margin-top:14px}
@@ -65,12 +62,14 @@
   /* robot state dot */
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
 
-  /* replace-before-submitting notes */
-  .todo{color:var(--todo);margin-top:6px}
-  .todo::before{content:"→ "}
 
-  hr{border:0;border-top:1px solid var(--faint);margin:0 0 56px}
   footer{color:var(--dim);font-size:12px;line-height:20px;border-top:1px solid var(--faint);padding-top:22px}
+  .row .d+.d{margin-top:12px}
+  .hl{color:var(--fg)}
+  .toc{columns:2;column-gap:16px}
+  .toc a{font-weight:400;color:var(--dim)}
+  .toc a:hover{color:var(--fg)}
+  .art{scroll-margin-top:24px}
 </style>
 </head>
 <body>
@@ -86,8 +85,8 @@
 </header>
 
 <section class="intro">
-  <p>I’m a Computer Science student designing for mobile, with a focus on UX/UI. I’m a Figma Campus Ambassador at my college, where I teach classmates design fundamentals like wireframing. After graduation I’m joining Ford Motor Company at its world headquarters in Detroit.</p>
-  <p>This is a case study of HARRIET, a campus companion app I designed with a team of seven for Human-Computer Interaction. I designed the robot: how it moves, lights up and speaks to guide people when it matters most.</p>
+  <p>I’m Miles, a senior Computer Science student who designs for mobile, with a focus on UX/UI. I’m a Figma Campus Ambassador at my college, where I teach classmates design fundamentals like wireframing. After graduation I’m joining Ford Motor Company at its world headquarters in Detroit.</p>
+  <p>This is a case study of HARRIET, a campus companion app I designed with a team of seven for Human-Computer Interaction. My part was the robot: how it moves, lights up and speaks to guide people when it matters most.</p>
 </section>
 
 <section>
@@ -96,14 +95,14 @@
     <span class="k">Fall 2026</span>
     <div>
       <b>HARRIET Campus Companion</b>
-      <p class="d">Human-centered Alert, Response, Routing, Information, Evacuation Technology. One mobile app for students and visitors that combines campus navigation, resources, tour help and emergency guidance, paired with robotic safety guides.</p>
-      <figure><div class="f"><img src="images/harriet-logo.jpg" alt="HARRIET logo"></div>
+      <p class="d">Human-centered Alert, Response, Routing, Information, Evacuation Technology. One mobile app for students and campus visitors that combines navigation, resources, tour help and emergency guidance, paired with robotic safety guides in campus buildings.</p>
+      <figure><div class="f"><img src="images/harriet-logo.jpg" alt="HARRIET logo: a map pin merged with the letter H"></div>
       <figcaption>Navigate campus. Find help. Move safely.</figcaption></figure>
     </div>
   </div>
   <div class="row">
     <span class="k">Problem</span>
-    <p class="d">Students check several apps for campus info, and safety alerts are spread across platforms that may be out of date. Visitors don’t know the buildings or where to go if something goes wrong. In an emergency, people may be asleep, wearing headphones, or unsure which exit is still safe.</p>
+    <p class="d">Students check several apps and sites for campus info, and safety alerts are spread across platforms that may be out of date. Visitors don’t know the buildings or where to go if something goes wrong. In an emergency, people may be asleep, wearing headphones, or unsure which exit is still safe.</p>
   </div>
   <div class="row">
     <span class="k">Team</span>
@@ -112,6 +111,21 @@
   <div class="row">
     <span class="k">Tools</span>
     <p class="d">Figma, Figma Make</p>
+  </div>
+  <div class="row">
+    <span class="k">Contents</span>
+    <div class="toc">
+      <a href="#robot">Robot communication</a><br>
+      <a href="#personas">User personas</a><br>
+      <a href="#empathy">Empathy map</a><br>
+      <a href="#journeys">User journeys</a><br>
+      <a href="#storyboard">User storyboard</a><br>
+      <a href="#wireframes">Hi-fi wireframes</a><br>
+      <a href="#testplan">User test plan</a><br>
+      <a href="#surveys">User surveys</a><br>
+      <a href="#observations">User observations</a><br>
+      <a href="#learned">What I learned</a>
+    </div>
   </div>
 </section>
 
@@ -128,16 +142,44 @@
     <span class="k">Secondary</span>
     <div>
       <b>Robot Designer</b>
-      <p class="d">Planned how HARRIET uses movement, lighting and audio to communicate in routine and emergency situations: getting attention, showing direction, handling obstacles, and signaling arrival at a safe area.</p>
+      <p class="d">Planned how HARRIET uses movement, lighting and audio in routine and emergency situations: getting attention, showing direction, handling obstacles, and signaling arrival at a safe area.</p>
     </div>
   </div>
   <div class="row">
     <span class="k">Contribution</span>
     <ul>
-      <li>Designed HARRIET’s robot behaviors and communication system.</li>
+      <li>Designed HARRIET’s robot behaviors and its full communication system.</li>
       <li>Defined four robot states across light, audio and movement.</li>
       <li>Connected the physical robot to the HARRIET interface in the app, so guidance is the same on screen and in the hallway.</li>
     </ul>
+  </div>
+</section>
+
+<section id="robot" class="art">
+  <h2>Robot Communication:</h2>
+  <div class="row">
+    <span class="k">Goal</span>
+    <p class="d">A robot in a smoky hallway can’t depend on a screen. I designed four states, and each one is communicated through light, voice and motion at once, so the message gets through even when one channel doesn’t.</p>
+  </div>
+  <div class="row">
+    <span class="k"><span class="dot" style="background:#168C8C"></span>Normal</span>
+    <ul><li>Steady teal light</li><li>Calm, conversational answers</li><li>Slow, predictable movement</li></ul>
+  </div>
+  <div class="row">
+    <span class="k"><span class="dot" style="background:#C62828"></span>Emergency</span>
+    <ul><li>High-visibility light with icons and text</li><li>“Follow me to the exit.”</li><li>Moves along the evacuation route</li></ul>
+  </div>
+  <div class="row">
+    <span class="k"><span class="dot" style="background:#F2B134"></span>Reroute</span>
+    <ul><li>Amber pulse</li><li>“Route changed. Follow me this way.”</li><li>Stops, turns toward the new path, then continues</li></ul>
+  </div>
+  <div class="row">
+    <span class="k"><span class="dot" style="background:#2E7D32"></span>Safe</span>
+    <ul><li>Steady green light</li><li>“You have reached the designated safe area.”</li><li>Stops at the destination</li></ul>
+  </div>
+  <div class="row">
+    <span class="k">Principle</span>
+    <p class="d"><span class="hl">Never color alone.</span> Every light is paired with text, a symbol, audio or movement, so the message reaches people who are colorblind, have low vision or can’t hear. The app mirrors each robot state, so the screen and the hallway always say the same thing.</p>
   </div>
 </section>
 
@@ -148,21 +190,21 @@
     <span class="k">01</span>
     <div>
       <b>Research Approach</b>
-      <p class="d">Our UX researchers studied how students and visitors navigate campus, find resources, respond to alerts and look for help, using interviews, surveys and observation. The findings showed which information people need most, and every later decision was based on those needs rather than on assumptions.</p>
+      <p class="d">Our UX researchers used interviews, surveys and observation to study how students and visitors navigate campus, find resources, respond to alerts and look for help. Every later decision was based on what people actually needed rather than on our assumptions.</p>
     </div>
   </div>
 
-  <div class="row">
+  <div class="row art" id="personas">
     <span class="k">02</span>
     <div>
       <b>User Personas</b>
       <p class="d">Two very different users came out of the research.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Alex Jackson, 20.</span> Business Administration student and student leader. Wants to feel safe walking campus at night, reach emergency help fast, and share location with trusted friends. Frustrated by safety info spread across platforms that aren’t kept up to date, uneasy about sharing location with unfamiliar apps, and tired of using several apps for campus info.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Monique Carter, 46.</span> High school guidance counselor chaperoning a college tour. Needs to keep her group together and on schedule, find tour stops, restrooms and parking, and know exactly where to take students if they must evacuate, all without learning a complicated app for a one-day visit.</p>
+      <p class="d"><span class="hl">Alex Jackson, 20.</span> Business Administration student and student leader. Wants to feel safe walking campus at night, reach emergency help fast, and share location with trusted friends. Frustrated by safety info spread across platforms that aren’t kept up to date, uneasy about sharing location with unfamiliar apps, and tired of using several apps for campus info.</p>
+      <p class="d"><span class="hl">Monique Carter, 46.</span> High school guidance counselor chaperoning a college tour. Needs to keep her group together and on schedule, find tour stops, restrooms and parking, and know exactly where to take students if they must evacuate, all without learning a complicated app for a one-day visit.</p>
     </div>
   </div>
 
-  <div class="row">
+  <div class="row art" id="empathy">
     <span class="k">03</span>
     <div>
       <b>Empathy Map &amp; Point of View</b>
@@ -173,23 +215,23 @@
         <div><span>Does</span>Uses digital platforms daily for school, friends and campus life. Accepts cookies, skips terms and conditions, and shares basic personal data. Judges safety by a lock icon, a clean interface, no pop-ups and a familiar domain.</div>
         <div><span>Feels</span>Cautious but not paranoid. Responsible for the people around them, and much more careful when a choice could expose a friend’s location, messages or identity.</div>
       </div>
-      <p class="d" style="margin-top:16px"><span style="color:var(--fg)">What surprised us.</span> Alex is casual about risks to their own information but becomes security-conscious the moment someone else could be exposed. Their sense of safety is about protecting their community, not just themselves.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Point of view.</span> Alex needs to stay in control of what they share and see exactly why it’s needed, because trust comes from knowing their data won’t be used against them or the people they care about.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">How it shaped HARRIET.</span> Location sharing stays opt-in with trusted contacts, privacy controls live in the profile, and the app explains how location data is collected, stored and shared, so trust is something Alex can see, not just a feeling a clean interface gives them.</p>
+      <p class="d" style="margin-top:16px"><span class="hl">What surprised us.</span> Alex is casual about risks to their own information but becomes security-conscious the moment someone else could be exposed. Their sense of safety is about protecting their community, not just themselves.</p>
+      <p class="d"><span class="hl">Point of view.</span> Alex needs to stay in control of what they share and see exactly why it’s needed, because trust comes from knowing their data won’t be used against them or the people they care about.</p>
+      <p class="d"><span class="hl">How it shaped HARRIET.</span> Users control location sharing and choose their own trusted contacts, privacy controls live in the profile, and the app explains how location data is collected, stored and shared. Trust becomes something Alex can see, not just a feeling a clean interface gives them.</p>
     </div>
   </div>
 
-  <div class="row">
+  <div class="row art" id="journeys">
     <span class="k">04</span>
     <div>
-      <b>User Scenarios &amp; Journeys</b>
-      <p class="d">We mapped two end-to-end journeys, one routine and one critical.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">A. Visitor parking to Admissions.</span> Monique taps Continue as Visitor, opens the map, searches for the Admissions Welcome Center and checks its accessibility details and walking time. She starts the route, and HARRIET offers to help her follow it with a visual prompt at each major turn. The app confirms arrival and suggests the next tour stop.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">B. Residence hall fire.</span> The fire alarm triggers HARRIET’s emergency workflow, and the app switches to a high-visibility emergency state. In the hallway, HARRIET robots light up and lead students to the safest exit. If a route is blocked, they pulse amber, say “Route changed,” and turn. The app shows the path from the exit to the assembly area and confirms when students reach it.</p>
+      <b>User Journeys</b>
+      <p class="d">Two end-to-end journeys, one routine and one critical, defined what the app and robot had to do.</p>
+      <p class="d"><span class="hl">A. Visitor parking to Admissions.</span> Monique taps Continue as Visitor, opens the map, searches for the Admissions Welcome Center and checks its accessibility details and walking time. She starts the route, and HARRIET offers to help her follow it with a visual prompt at each major turn. The app confirms arrival and suggests the next tour stop.</p>
+      <p class="d"><span class="hl">B. Residence hall fire.</span> The fire alarm triggers HARRIET’s emergency workflow, and the app switches to a high-visibility emergency state. In the hallway, HARRIET robots light up and lead students to the safest exit. If a route is blocked, they pulse amber, say “Route changed,” and turn. The app shows the path from the exit to the assembly area and confirms when students reach it.</p>
     </div>
   </div>
 
-  <div class="row">
+  <div class="row art" id="storyboard">
     <span class="k">05</span>
     <div>
       <b>User Storyboard</b>
@@ -204,7 +246,7 @@
     <span class="k">06</span>
     <div>
       <b>Brand &amp; Visual Language</b>
-      <p class="d">A calm palette where every color has one job. Navy and teal carry everyday help; amber, red and green are reserved for attention, emergency and safe states, so they always mean something.</p>
+      <p class="d">A calm palette where every color has one job. Navy and teal carry everyday help; amber, red and green are reserved for attention, emergency and safe states, so they always mean something, on screen and on the robot.</p>
       <ul style="margin-top:12px">
         <li><span class="dot" style="background:#102A43"></span>Midnight Navy: navigation, headings</li>
         <li><span class="dot" style="background:#168C8C"></span>Campus Teal: HARRIET, routes, links</li>
@@ -215,102 +257,86 @@
     </div>
   </div>
 
-  <div class="row">
+  <div class="row art" id="wireframes">
     <span class="k">07</span>
     <div>
       <b>High-Fidelity Wireframes</b>
-      <p class="d">Built in Figma Make as a working prototype with student and visitor experiences. My screens covered the HARRIET interface: the chat, quick prompts, current status, and the emergency guidance flow, which asks whether you’re safe and gives short, direct instructions.</p>
+      <p class="d">Built in Figma Make as a working prototype with separate student and visitor experiences. My screens covered the HARRIET interface: the chat, quick prompts, current status, and the emergency guidance flow, which first asks whether you’re safe and then gives short, direct instructions.</p>
       <div class="trio">
         <figure><div class="f"><img src="images/screen-welcome.jpg" alt="Welcome screen with student login, create account and continue as visitor"></div><figcaption>Welcome</figcaption></figure>
+        <figure><div class="f"><img src="images/screen-login.jpg" alt="Student login screen"></div><figcaption>Student login</figcaption></figure>
         <figure><div class="f"><img src="images/screen-home.jpg" alt="Visitor home dashboard"></div><figcaption>Visitor home</figcaption></figure>
-        <figure><div class="f"><img src="images/screen-map.jpg" alt="Interactive campus map"></div><figcaption>Campus map</figcaption></figure>
+        <figure><div class="f"><img src="images/screen-map.jpg" alt="Interactive campus map with category filters"></div><figcaption>Campus map</figcaption></figure>
         <figure><div class="f"><img src="images/screen-harriet.jpg" alt="HARRIET chat with quick prompts"></div><figcaption>HARRIET</figcaption></figure>
         <figure><div class="f"><img src="images/screen-emergency.jpg" alt="HARRIET emergency guidance conversation"></div><figcaption>Emergency guidance</figcaption></figure>
-        <figure><div class="f"><img src="images/screen-login.jpg" alt="Student login screen"></div><figcaption>Student login</figcaption></figure>
       </div>
-      <p style="margin-top:12px"><a class="ext" id="proto-link" href="https://mess-flint-96885179.figma.site/" target="_blank" rel="noopener noreferrer">Try the interactive prototype</a></p>
+      <p style="margin-top:12px"><a class="ext" href="https://mess-flint-96885179.figma.site/" target="_blank" rel="noopener noreferrer">Try the interactive prototype</a></p>
     </div>
   </div>
 
-  <div class="row">
+  <div class="row art" id="testplan">
     <span class="k">08</span>
     <div>
       <b>User Test Plan</b>
       <p class="d">Built on Google’s HEART framework. Participants complete eight tasks: find a building, start a walking route, find a student resource, ask HARRIET for help, find visitor tour info, understand an emergency alert, locate the safe area, and complete an emergency navigation flow. Critical emergency instructions must never depend on finding hidden menus.</p>
+      <ul style="margin-top:12px">
+        <li><span class="hl">Happiness</span>: ≥ 80% rate the experience positively</li>
+        <li><span class="hl">Engagement</span>: most use the map, HARRIET or resources without help</li>
+        <li><span class="hl">Adoption</span>: ≥ 90% start the right student or visitor flow unassisted</li>
+        <li><span class="hl">Retention</span>: repeat use tracked over a semester in a future pilot</li>
+        <li><span class="hl">Task success</span>: ≥ 90% completion for navigation and resource tasks</li>
+      </ul>
     </div>
   </div>
 
-  <div class="row">
+  <div class="row art" id="surveys">
     <span class="k">09</span>
     <div>
       <b>User Surveys</b>
-      <p class="d">Each usability session used a short survey before and after the tasks: three screening questions, five follow-up questions, and the 10-item System Usability Scale. Participants (P01–P03) were Howard University students testing prototype v1.0, before emergency reporting was added. Answers below come from the sessions with written responses.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">How familiar are you with campus?</span> Each answered “very familiar”: one can get anywhere if needed, the other has been on campus for three years.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">How do you usually find buildings?</span> One learns building names and figures out the best path by trial and error. The other still relies on the paper map they got freshman year.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Used a campus navigation or safety app before?</span> One never had; the other tried one when it first came out.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Easiest part of HARRIET?</span> Exploring campus and the home dashboard.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Most confusing?</span> Knowing how to prompt the chatbot.</p>
-      <p class="d" style="margin-top:12px">What this tells us: even students who know campus well still find their way by trial and error or a printed map, and none rely on an app today. HARRIET has to earn trust quickly, especially with first-time users.</p>
+      <p class="d">Each usability session opened and closed with a short survey: three screening questions, five follow-up questions, and the 10-item System Usability Scale. Participants (P01–P03) were Howard University students testing prototype v1.0, before emergency reporting was added. Answers below come from the sessions with written responses.</p>
+      <p class="d"><span class="hl">How familiar are you with campus?</span> Each answered “very familiar”: one can get anywhere if needed, the other has been on campus for three years.</p>
+      <p class="d"><span class="hl">How do you usually find buildings?</span> One learns building names and figures out the best path by trial and error. The other still relies on the paper map they got freshman year.</p>
+      <p class="d"><span class="hl">Used a campus navigation or safety app before?</span> One never had; the other tried one when it first came out.</p>
+      <p class="d"><span class="hl">Easiest part of HARRIET?</span> Exploring campus and the home dashboard.</p>
+      <p class="d"><span class="hl">Most confusing?</span> Knowing how to prompt the chatbot.</p>
+      <p class="d"><span class="hl">What this tells us.</span> Even students who know campus well find their way by trial and error or a printed map, and none rely on an app today. HARRIET has to earn trust quickly, especially with first-time users.</p>
     </div>
   </div>
 
-  <div class="row">
+  <div class="row art" id="observations">
     <span class="k">10</span>
     <div>
       <b>User Observations</b>
       <p class="d">While participants worked through five tasks, we watched where they clicked, what they said, and where they got stuck.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">1. Home screen.</span> Navigation was fluid; participants understood what the app was for right away. The dashboard works as a first impression.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">2. Find a destination.</span> A participant found this a little confusing and asked for multiple route options. Without a precise “you are here” point, it was hard to picture where they were.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">3. Find a resource.</span> 35 seconds, with repeated clicking around. Resources were visible, but the participant couldn’t get from a resource to its building.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">4. Get emergency help.</span> 15 seconds to reach HARRIET, so emergency help was easy to find. But once there, the content wasn’t clear or useful enough to act on.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">5. Ask HARRIET for help.</span> Getting a route to a building through HARRIET stalled because search wasn’t built into that version of the prototype.</p>
-      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">What I took from it.</span> Getting to HARRIET was never the problem; knowing what to say to it was. That points to tappable quick prompts instead of an empty text box, short step-by-step emergency instructions, and a direct handoff from any resource or answer to a route on the map. The current prototype adds quick prompts and a guided emergency conversation that first asks whether you’re safe.</p>
+      <p class="d"><span class="hl">1. Home screen.</span> Navigation was fluid; participants understood what the app was for right away.</p>
+      <p class="d"><span class="hl">2. Find a destination.</span> A participant found this a little confusing and asked for multiple route options. Without a precise “you are here” point, it was hard to picture where they were.</p>
+      <p class="d"><span class="hl">3. Find a resource.</span> 35 seconds, with repeated clicking around. Resources were visible, but the participant couldn’t get from a resource to its building.</p>
+      <p class="d"><span class="hl">4. Get emergency help.</span> 15 seconds to reach HARRIET, so emergency help was easy to find. But once there, the content wasn’t clear or useful enough to act on.</p>
+      <p class="d"><span class="hl">5. Ask HARRIET for help.</span> Getting a route to a building through HARRIET stalled because search wasn’t built into that version of the prototype.</p>
+      <p class="d"><span class="hl">What I took from it.</span> Getting to HARRIET was never the problem; knowing what to say to it was. That points to tappable quick prompts instead of an empty text box, short step-by-step emergency instructions, and a direct handoff from any answer to a route on the map. The current prototype adds quick prompts and a guided emergency conversation that first asks whether you’re safe.</p>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>Success Metrics:</h2>
-  <div class="row"><span class="k">Happiness</span><p class="d">≥ 80% rate the experience positively (SUS, ease, confidence, clarity of emergency instructions).</p></div>
-  <div class="row"><span class="k">Engagement</span><p class="d">Most participants use the map, HARRIET or resources without help.</p></div>
-  <div class="row"><span class="k">Adoption</span><p class="d">≥ 90% start the right student or visitor flow unassisted.</p></div>
-  <div class="row"><span class="k">Retention</span><p class="d">Repeat use of navigation and HARRIET tracked over a semester in a future pilot.</p></div>
-  <div class="row"><span class="k">Task success</span><p class="d">≥ 90% completion for navigation and resource tasks; emergency actions understood with no moderator help.</p></div>
-</section>
-
-<section>
-  <h2>Robot Communication:</h2>
-  <div class="row">
-    <span class="k"><span class="dot" style="background:#168C8C"></span>Normal</span>
-    <ul><li>Steady teal light</li><li>Calm, conversational answers</li><li>Slow, predictable movement</li></ul>
-  </div>
-  <div class="row">
-    <span class="k"><span class="dot" style="background:#C62828"></span>Emergency</span>
-    <ul><li>High-visibility light with icons and text</li><li>“Follow me to the exit.”</li><li>Moves along the evacuation route</li></ul>
-  </div>
-  <div class="row">
-    <span class="k"><span class="dot" style="background:#F2B134"></span>Reroute</span>
-    <ul><li>Amber pulse</li><li>“Route changed. Follow me this way.”</li><li>Stops, turns toward the new path, continues</li></ul>
-  </div>
-  <div class="row">
-    <span class="k"><span class="dot" style="background:#2E7D32"></span>Safe</span>
-    <ul><li>Steady green light</li><li>“You have reached the designated safe area.”</li><li>Stops at the destination</li></ul>
-  </div>
-  <div class="row">
-    <span class="k">Principle</span>
-    <p class="d"><span style="color:var(--fg)">Never color alone.</span> Every light is paired with text, a symbol, audio or movement, so the message gets through for people who are colorblind, have low vision or can’t hear. The app mirrors each robot state, so the screen and the hallway always say the same thing.</p>
-  </div>
-</section>
-
-<section>
+<section id="learned" class="art">
   <h2>What I Learned:</h2>
-  <div class="row"><span class="k">01</span><p class="d"><span style="color:var(--fg)">Design for the worst moment.</span> Designing for the alarm, not the average day, made the everyday experience calmer too.</p></div>
-  <div class="row"><span class="k">02</span><p class="d"><span style="color:var(--fg)">Redundancy is accessibility.</span> Pairing every light with sound, text or motion made the robot clearer for everyone.</p></div>
-  <div class="row"><span class="k">03</span><p class="d"><span style="color:var(--fg)">Physical and digital share one language.</span> Matching the robot and the app took more coordination than any single screen, and it’s what makes HARRIET feel like one product.</p></div>
+  <div class="row"><span class="k">01</span><p class="d"><span class="hl">Design for the worst moment.</span> Designing for the alarm, not the average day, made the everyday experience calmer too.</p></div>
+  <div class="row"><span class="k">02</span><p class="d"><span class="hl">Redundancy is accessibility.</span> Pairing every light with sound, text or motion made the robot clearer for everyone, not just users with accessibility needs.</p></div>
+  <div class="row"><span class="k">03</span><p class="d"><span class="hl">Findable isn’t the same as usable.</span> Testers reached HARRIET in seconds and still got stuck, because they didn’t know what to ask. A conversation needs as much design as a button.</p></div>
+  <div class="row"><span class="k">04</span><p class="d"><span class="hl">Physical and digital share one language.</span> Matching the robot and the app took more coordination than any single screen, and it’s what makes HARRIET feel like one product.</p></div>
+  <div class="row">
+    <span class="k">Next</span>
+    <ul>
+      <li>Retest with SUS and ease ratings recorded for every task</li>
+      <li>Add a precise “you are here” marker and route options to the map</li>
+      <li>Link every resource and HARRIET answer straight to a route</li>
+      <li>Test robot audio at real hallway noise levels</li>
+    </ul>
+  </div>
 </section>
 
 <footer>
-  © 2026 Miles James. HARRIET Campus Companion was a team project for Human-Computer Interaction; personas, scenarios, branding and the HEART plan were developed with the team.
+  © 2026 Miles James. HARRIET Campus Companion was a team project for Human-Computer Interaction at Howard University; research, personas, scenarios, branding and the HEART plan were developed with the team.
 </footer>
 
 </main>
