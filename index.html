@@ -54,6 +54,10 @@
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .wide{width:min(1040px,calc(100vw - 48px));margin:0 0 34px calc(50% - min(520px,50vw - 24px))}
   .wide img{width:100%;border-radius:6px}
+  .emap{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--faint);border:1px solid var(--faint);border-radius:6px;overflow:hidden;margin-top:14px}
+  .emap>div{background:var(--bg);padding:14px;color:var(--dim);font-size:13px;line-height:20px}
+  .emap span{display:block;color:var(--fg);font-weight:500;margin-bottom:4px}
+  @media(max-width:480px){.emap{grid-template-columns:1fr}}
   .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   .trio figure .f{background:transparent}
   @media(max-width:480px){.trio{grid-template-columns:1fr 1fr}}
@@ -161,6 +165,23 @@
   <div class="row">
     <span class="k">03</span>
     <div>
+      <b>Empathy Map &amp; Point of View</b>
+      <p class="d">A closer look at Alex: how they decide what to share, and who they’re really protecting when they do.</p>
+      <div class="emap">
+        <div><span>Says</span>Will share information when it feels necessary, useful or trustworthy. Asks a trusted adult for help judging whether something is secure.</div>
+        <div><span>Thinks</span>Data protection matters, but not enough to give up the tech they rely on. Sharing has to benefit them directly, not just feed an algorithm, and can’t be used against them or their community.</div>
+        <div><span>Does</span>Uses digital platforms daily for school, friends and campus life. Accepts cookies, skips terms and conditions, and shares basic personal data. Judges safety by a lock icon, a clean interface, no pop-ups and a familiar domain.</div>
+        <div><span>Feels</span>Cautious but not paranoid. Responsible for the people around them, and much more careful when a choice could expose a friend’s location, messages or identity.</div>
+      </div>
+      <p class="d" style="margin-top:16px"><span style="color:var(--fg)">What surprised us.</span> Alex is casual about risks to their own information but becomes security-conscious the moment someone else could be exposed. Their sense of safety is about protecting their community, not just themselves.</p>
+      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">Point of view.</span> Alex needs to stay in control of what they share and see exactly why it’s needed, because trust comes from knowing their data won’t be used against them or the people they care about.</p>
+      <p class="d" style="margin-top:12px"><span style="color:var(--fg)">How it shaped HARRIET.</span> Location sharing stays opt-in with trusted contacts, privacy controls live in the profile, and the app explains how location data is collected, stored and shared, so trust is something Alex can see, not just a feeling a clean interface gives them.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <span class="k">04</span>
+    <div>
       <b>User Scenarios &amp; Journeys</b>
       <p class="d">We mapped two end-to-end journeys, one routine and one critical.</p>
       <p class="d" style="margin-top:12px"><span style="color:var(--fg)">A. Visitor parking to Admissions.</span> Monique taps Continue as Visitor, opens the map, searches for the Admissions Welcome Center and checks its accessibility details and walking time. She starts the route, and HARRIET offers to help her follow it with a visual prompt at each major turn. The app confirms arrival and suggests the next tour stop.</p>
@@ -169,7 +190,7 @@
   </div>
 
   <div class="row">
-    <span class="k">04</span>
+    <span class="k">05</span>
     <div>
       <b>User Storyboard</b>
       <p class="d">Eight frames following Maya, a visitor in an unfamiliar campus building, from the moment an emergency alert arrives to the moment she reaches safety. It puts every robot state to the test: calm blue guidance and a lit floor arrow so no one has to read, an amber stop when a barrier blocks the hallway, a spoken announcement before the robot turns onto the new route, and a green check at the safe area.</p>
@@ -180,7 +201,7 @@
   <figcaption>Click to view full size.</figcaption></figure>
 
   <div class="row">
-    <span class="k">05</span>
+    <span class="k">06</span>
     <div>
       <b>Brand &amp; Visual Language</b>
       <p class="d">A calm palette where every color has one job. Navy and teal carry everyday help; amber, red and green are reserved for attention, emergency and safe states, so they always mean something.</p>
@@ -195,7 +216,7 @@
   </div>
 
   <div class="row">
-    <span class="k">06</span>
+    <span class="k">07</span>
     <div>
       <b>High-Fidelity Wireframes</b>
       <p class="d">Built in Figma Make as a working prototype with student and visitor experiences. My screens covered the HARRIET interface: the chat, quick prompts, current status, and the emergency guidance flow, which asks whether you’re safe and gives short, direct instructions.</p>
@@ -212,7 +233,7 @@
   </div>
 
   <div class="row">
-    <span class="k">07</span>
+    <span class="k">08</span>
     <div>
       <b>User Test Plan</b>
       <p class="d">Built on Google’s HEART framework. Participants complete eight tasks: find a building, start a walking route, find a student resource, ask HARRIET for help, find visitor tour info, understand an emergency alert, locate the safe area, and complete an emergency navigation flow. Critical emergency instructions must never depend on finding hidden menus.</p>
@@ -220,7 +241,7 @@
   </div>
 
   <div class="row">
-    <span class="k">08</span>
+    <span class="k">09</span>
     <div>
       <b>User Surveys</b>
       <p class="d">Each usability session used a short survey before and after the tasks: three screening questions, five follow-up questions, and the 10-item System Usability Scale. Participants (P01–P03) were Howard University students testing prototype v1.0, before emergency reporting was added. Answers below come from the sessions with written responses.</p>
@@ -234,7 +255,7 @@
   </div>
 
   <div class="row">
-    <span class="k">09</span>
+    <span class="k">10</span>
     <div>
       <b>User Observations</b>
       <p class="d">While participants worked through five tasks, we watched where they clicked, what they said, and where they got stuck.</p>
